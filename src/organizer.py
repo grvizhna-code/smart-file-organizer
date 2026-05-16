@@ -51,7 +51,7 @@ def create_unique_path(destination: Path) -> Path:
 
         counter += 1
                    
-def organize_folder(folder_path: Path):
+def organize_folder(folder_path: Path, dry_run: bool = False):
     print(f"Organizing folder: {folder_path}")
     print("-" * 40)
 
@@ -64,10 +64,13 @@ def organize_folder(folder_path: Path):
             category_folder.mkdir(exist_ok=True)
 
             final_destination = create_unique_path(destination)
+            if dry_run:
+                print(f"[DRY RUN] {item.name} -> {category}/{final_destination.name}")
+                continue
             
             shutil.move(str(item), str(final_destination))
             
-            print(f"Moved: {item.name} -> {final_destination.name}/")
+            print(f"Moved: {item.name} -> {category}/{final_destination.name}/")
 
 def main():
     parser = argparse.ArgumentParser(
@@ -78,6 +81,11 @@ def main():
         "folder",
         help="Path to the folder you want to scan."
     )
+    parser.add_argument(
+    "--dry-run",
+    action="store_true",
+    help="Preview the changes without moving any files."
+)
 
     args = parser.parse_args()
 
@@ -92,7 +100,7 @@ def main():
         return
 
     print("Smart File Organizer")
-    organize_folder(folder_path)
+    organize_folder(folder_path, args.dry_run)
 
 
 if __name__ == "__main__":

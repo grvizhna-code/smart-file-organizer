@@ -1,5 +1,6 @@
 from pathlib import Path
 import argparse
+import shutil 
 
 FILE_CATEGORIES = {
     "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
@@ -31,7 +32,21 @@ def scan_folder(folder_path: Path):
         if item.is_file():
             category = get_category(item)
             print(f"File: {item.name} -> Category: {category}")
+def organize_folder(folder_path: Path):
+    print(f"Organizing folder: {folder_path}")
+    print("-" * 40)
 
+    for item in folder_path.iterdir():
+        if item.is_file():
+            category = get_category(item)
+            category_folder = folder_path / category
+            destination = category_folder / item.name
+
+            category_folder.mkdir(exist_ok=True)
+
+            shutil.move(str(item), str(destination))
+
+            print(f"Moved: {item.name} -> {category}/")
 
 def main():
     parser = argparse.ArgumentParser(
@@ -56,7 +71,7 @@ def main():
         return
 
     print("Smart File Organizer")
-    scan_folder(folder_path)
+    organize_folder(folder_path)
 
 
 if __name__ == "__main__":

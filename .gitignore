@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+organizer.log
+reports/*.txt
+.env
+test_folder/

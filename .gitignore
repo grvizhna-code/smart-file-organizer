@@ -3,5 +3,5 @@ __pycache__/
 .DS_Store
 organizer.log
 reports/*.txt
-.env
 test_folder/
+.env

@@ -1,6 +1,7 @@
 from pathlib import Path
 import argparse
 import shutil 
+from datetime import datetime
 
 FILE_CATEGORIES = {
     "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
@@ -51,7 +52,9 @@ def create_unique_path(destination: Path) -> Path:
 
         counter += 1
                    
-def organize_folder(folder_path: Path, dry_run: bool = False):
+def organize_folder(folder_path: Path, dry_run: bool = False) -> list[tuple[str, str]]:
+    moved_files=[]
+    
     print(f"Organizing folder: {folder_path}")
     print("-" * 40)
 
@@ -64,13 +67,34 @@ def organize_folder(folder_path: Path, dry_run: bool = False):
             category_folder.mkdir(exist_ok=True)
 
             final_destination = create_unique_path(destination)
+            
+            moved_files.append((str(item),str(final_destination)))
+            
             if dry_run:
                 print(f"[DRY RUN] {item.name} -> {category}/{final_destination.name}")
                 continue
             
             shutil.move(str(item), str(final_destination))
             
-            print(f"Moved: {item.name} -> {category}/{final_destination.name}/")
+            print(f"Moved: {item.name} -> {category}/{final_destination.name}")
+    return moved_files         
+
+def create_report(moved_files: list[tuple[str, str]]) -> None:
+    reports_folder = Path("reports")
+    reports_folder.mkdir(exist_ok=True)
+
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    report_path = reports_folder / f"organizer_report_{timestamp}.txt"
+
+    with report_path.open("w", encoding="utf-8") as report:
+        report.write("Smart File Organizer Report\n")
+        report.write("=" * 35 + "\n\n")
+        report.write(f"Total files processed: {len(moved_files)}\n\n")
+
+        for old_path, new_path in moved_files:
+            report.write(f"{old_path} -> {new_path}\n")
+
+    print(f"\nReport created: {report_path}")
 
 def main():
     parser = argparse.ArgumentParser(
@@ -81,11 +105,18 @@ def main():
         "folder",
         help="Path to the folder you want to scan."
     )
+    
     parser.add_argument(
     "--dry-run",
     action="store_true",
     help="Preview the changes without moving any files."
-)
+    )
+    parser.add_argument(
+    "--report",
+    action="store_true",
+    help="Create a report with all processed files."
+
+    )
 
     args = parser.parse_args()
 
@@ -100,8 +131,9 @@ def main():
         return
 
     print("Smart File Organizer")
-    organize_folder(folder_path, args.dry_run)
-
+    moved_files = organize_folder(folder_path, args.dry_run)
+    if args.report:
+        create_report(moved_files)
 
 if __name__ == "__main__":
     main()

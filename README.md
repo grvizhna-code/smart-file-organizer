@@ -1,0 +1,188 @@
+# Smart File Organizer
+
+Smart File Organizer is a Python command-line tool that organizes files inside a folder based on their file type.
+
+The goal of this project is to automate a common task: cleaning up messy folders such as Downloads, Desktop, or project folders.
+
+## Features
+
+- Organizes files into categories such as Images, Documents, Music, Videos, Code, Archives, and Others
+- Detects file categories based on file extensions
+- Creates category folders automatically
+- Moves files to the correct folder
+- Handles duplicate filenames safely
+- Supports dry-run mode to preview changes before moving files
+- Supports report mode to generate a text report with processed files
+- Uses only built-in Python libraries
+
+## Technologies Used
+
+- Python 3
+- pathlib
+- argparse
+- shutil
+- datetime
+- Git / GitHub
+
+## Project Structure
+
+```text
+smart-file-organizer/
+│
+├── src/
+│   └── organizer.py
+│
+├── reports/
+│
+├── README.md
+├── .gitignore
+├── requirements.txt
+└── LICENSE
+```
+
+## How It Works
+
+The script scans a folder, checks each file's extension, decides the correct category, creates the category folder if needed, and moves the file there.
+
+Example:
+
+```text
+photo.png  -> Images/
+notes.pdf  -> Documents/
+song.mp3   -> Music/
+code.py    -> Code/
+random.xyz -> Others/
+```
+
+## How to Run
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/smart-file-organizer.git
+cd smart-file-organizer
+```
+
+Run the script:
+
+```bash
+python src/organizer.py path/to/folder
+```
+
+Example:
+
+```bash
+python src/organizer.py test_folder
+```
+
+## Dry Run Mode
+
+Dry-run mode previews what the program would do without actually moving any files.
+
+```bash
+python src/organizer.py test_folder --dry-run
+```
+
+Example output:
+
+```text
+[DRY RUN] photo.png -> Images/photo.png
+[DRY RUN] notes.pdf -> Documents/notes.pdf
+[DRY RUN] song.mp3 -> Music/song.mp3
+```
+
+## Report Mode
+
+Report mode creates a `.txt` report inside the `reports/` folder.
+
+```bash
+python src/organizer.py test_folder --report
+```
+
+Example report content:
+
+```text
+Smart File Organizer Report
+===================================
+
+Total files processed: 5
+
+test_folder/photo.png -> test_folder/Images/photo.png
+test_folder/notes.pdf -> test_folder/Documents/notes.pdf
+test_folder/song.mp3 -> test_folder/Music/song.mp3
+```
+
+You can also combine dry-run and report mode:
+
+```bash
+python src/organizer.py test_folder --dry-run --report
+```
+
+## Duplicate Filename Handling
+
+If a file with the same name already exists in the destination folder, the script creates a new safe filename.
+
+Example:
+
+```text
+photo.png
+photo_1.png
+photo_2.png
+```
+
+This prevents files from being overwritten accidentally.
+
+## Example
+
+Before running the script:
+
+```text
+test_folder/
+├── photo.png
+├── notes.pdf
+├── song.mp3
+├── code.py
+└── random.xyz
+```
+
+After running the script:
+
+```text
+test_folder/
+├── Images/
+│   └── photo.png
+├── Documents/
+│   └── notes.pdf
+├── Music/
+│   └── song.mp3
+├── Code/
+│   └── code.py
+└── Others/
+    └── random.xyz
+```
+
+## What I Learned
+
+While building this project, I practiced:
+
+- Working with files and folders in Python
+- Using `pathlib` for clean path handling
+- Using `argparse` to create command-line arguments
+- Moving files with `shutil`
+- Handling duplicate filenames safely
+- Creating reports with timestamps
+- Writing cleaner functions with specific responsibilities
+- Using Git commits to track project progress
+
+## Future Improvements
+
+- Add logging support
+- Improve terminal output with better summary messages
+- Add custom categories using a config file
+- Add unit tests
+- Add an undo feature
+- Add a simple graphical interface
+
+## License
+
+This project is licensed under the MIT License.

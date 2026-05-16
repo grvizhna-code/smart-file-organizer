@@ -1,6 +1,27 @@
 from pathlib import Path
 import argparse
 
+FILE_CATEGORIES = {
+    "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
+    "Documents": [".pdf", ".doc", ".docx", ".txt", ".odt", ".rtf"],
+    "Spreadsheets": [".xls", ".xlsx", ".csv"],
+    "Presentations": [".ppt", ".pptx"],
+    "Videos": [".mp4", ".mov", ".avi", ".mkv"],
+    "Music": [".mp3", ".wav", ".aac", ".flac"],
+    "Archives": [".zip", ".rar", ".7z", ".tar", ".gz"],
+    "Code": [".py", ".js", ".ts", ".html", ".css", ".java", ".cpp", ".c", ".sql"],
+}
+
+
+def get_category(file_path: Path) -> str:
+    file_extension = file_path.suffix.lower()
+
+    for category, extensions in FILE_CATEGORIES.items():
+        if file_extension in extensions:
+            return category
+
+    return "Others"
+
 
 def scan_folder(folder_path: Path):
     print(f"Scanning folder: {folder_path}")
@@ -8,7 +29,8 @@ def scan_folder(folder_path: Path):
 
     for item in folder_path.iterdir():
         if item.is_file():
-            print(f"File: {item.name}")
+            category = get_category(item)
+            print(f"File: {item.name} -> Category: {category}")
 
 
 def main():

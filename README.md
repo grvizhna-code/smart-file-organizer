@@ -59,7 +59,7 @@ random.xyz -> Others/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/smart-file-organizer.git
+git clone https://github.com/grvizhna-code/smart-file-organizer.git
 cd smart-file-organizer
 ```
 

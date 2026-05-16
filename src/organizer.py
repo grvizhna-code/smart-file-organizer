@@ -32,6 +32,25 @@ def scan_folder(folder_path: Path):
         if item.is_file():
             category = get_category(item)
             print(f"File: {item.name} -> Category: {category}")
+
+def create_unique_path(destination: Path) -> Path:
+    if not destination.exists():
+        return destination
+
+    counter = 1
+    file_stem = destination.stem
+    file_suffix = destination.suffix
+    parent_folder = destination.parent
+
+    while True:
+        new_name = f"{file_stem}_{counter}{file_suffix}"
+        new_path = parent_folder / new_name
+
+        if not new_path.exists():
+            return new_path
+
+        counter += 1
+                   
 def organize_folder(folder_path: Path):
     print(f"Organizing folder: {folder_path}")
     print("-" * 40)
@@ -44,9 +63,11 @@ def organize_folder(folder_path: Path):
 
             category_folder.mkdir(exist_ok=True)
 
-            shutil.move(str(item), str(destination))
-
-            print(f"Moved: {item.name} -> {category}/")
+            final_destination = create_unique_path(destination)
+            
+            shutil.move(str(item), str(final_destination))
+            
+            print(f"Moved: {item.name} -> {final_destination.name}/")
 
 def main():
     parser = argparse.ArgumentParser(

@@ -5,3 +5,4 @@ organizer.log
 reports/*.txt
 test_folder/
 .env
+organizer.log 

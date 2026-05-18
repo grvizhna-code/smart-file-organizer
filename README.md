@@ -13,6 +13,8 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - Handles duplicate filenames safely
 - Supports dry-run mode to preview changes before moving files
 - Supports report mode to generate a text report with processed files
+- Logs actions to an `organizer.log` file
+- Shows a final summary with processed files, mode, and report status
 - Uses only built-in Python libraries
 
 ## Technologies Used
@@ -23,6 +25,7 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - shutil
 - datetime
 - Git / GitHub
+- logging 
 
 ## Project Structure
 
@@ -117,6 +120,17 @@ You can also combine dry-run and report mode:
 ```bash
 python src/organizer.py test_folder --dry-run --report
 ```
+## Logging
+
+The tool creates an `organizer.log` file that stores useful information about each run.
+
+Example log entries:
+
+```text
+2026-05-18 11:41:29,385 - INFO - Started organizer for folder: test_folder
+2026-05-18 11:41:29,385 - INFO - Moved: test_folder/photo.png -> test_folder/Images/photo.png
+2026-05-18 11:41:29,386 - INFO - Report created: reports/organizer_report_2026-05-18_11-41-29.txt
+```
 
 ## Duplicate Filename Handling
 
@@ -176,12 +190,11 @@ While building this project, I practiced:
 
 ## Future Improvements
 
-- Add logging support
-- Improve terminal output with better summary messages
 - Add custom categories using a config file
 - Add unit tests
 - Add an undo feature
 - Add a simple graphical interface
+- Export reports as CSV
 
 ## License
 

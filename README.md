@@ -19,6 +19,7 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - Supports custom file categories using a JSON configuration file
 - Includes unit tests with `pytest`
 - Runs automated tests with GitHub Actions
+- Supports CSV report export
 
 ## Technologies Used
 
@@ -33,6 +34,7 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - pytest
 - YAML
 - GitHub Actions
+- Python csv module
 
 ## Project Structure
 
@@ -208,6 +210,27 @@ Example output:
 [DRY RUN] notebook.ipynb -> Notebooks/notebook.ipynb
 [DRY RUN] data.json -> Data/data.json
 ```
+
+
+## CSV Report Mode
+
+CSV report mode creates a `.csv` report inside the `reports/` folder.
+
+```bash
+python src/organizer.py test_folder --report --csv
+```
+
+Example CSV output:
+
+```csv
+old_path,new_path
+test_folder/photo.png,test_folder/Images/photo.png
+test_folder/notes.pdf,test_folder/Documents/notes.pdf
+```
+
+CSV reports can be opened with spreadsheet tools such as Excel, Numbers, or Google Sheets.
+
+
 
 ## Logging
 

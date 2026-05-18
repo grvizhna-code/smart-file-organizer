@@ -16,7 +16,7 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - Logs actions to an `organizer.log` file
 - Shows a final summary with processed files, mode, and report status
 - Uses only built-in Python libraries
-
+- Supports custom file categories using a JSON configuration file
 ## Technologies Used
 
 - Python 3
@@ -26,6 +26,7 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - datetime
 - Git / GitHub
 - logging 
+- JSON
 
 ## Project Structure
 
@@ -37,6 +38,7 @@ smart-file-organizer/
 │
 ├── reports/
 │
+├── config.example.json
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
@@ -120,6 +122,44 @@ You can also combine dry-run and report mode:
 ```bash
 python src/organizer.py test_folder --dry-run --report
 ```
+## Custom Categories
+
+The tool supports custom file categories using a JSON configuration file.
+
+This allows users to define their own categories without editing the Python code.
+
+Example `config.example.json`:
+
+```json
+{
+  "Design": [".psd", ".ai", ".fig"],
+  "Ebooks": [".epub", ".mobi"],
+  "Notebooks": [".ipynb"],
+  "Data": [".json", ".xml", ".yaml", ".yml"]
+}
+```
+
+Run the organizer with a custom config file:
+
+```bash
+python src/organizer.py test_folder --config config.example.json
+```
+
+You can also combine it with dry-run mode:
+
+```bash
+python src/organizer.py test_folder --config config.example.json --dry-run
+```
+
+Example output:
+
+```text
+[DRY RUN] design.fig -> Design/design.fig
+[DRY RUN] book.epub -> Ebooks/book.epub
+[DRY RUN] notebook.ipynb -> Notebooks/notebook.ipynb
+[DRY RUN] data.json -> Data/data.json
+```
+
 ## Logging
 
 The tool creates an `organizer.log` file that stores useful information about each run.
@@ -190,12 +230,11 @@ While building this project, I practiced:
 
 ## Future Improvements
 
-- Add custom categories using a config file
 - Add unit tests
 - Add an undo feature
 - Add a simple graphical interface
 - Export reports as CSV
-
+- Add recursive folder organization
 ## License
 
 This project is licensed under the MIT License.

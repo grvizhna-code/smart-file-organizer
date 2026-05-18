@@ -2,7 +2,9 @@ from pathlib import Path
 import argparse
 import shutil 
 import logging 
+import json 
 from datetime import datetime
+from typing import Optional
 
 FILE_CATEGORIES = {
     "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
@@ -22,23 +24,41 @@ def setup_logging() -> None:
         format="%(asctime)s - %(levelname)s - %(message)s"
     )
     
-def get_category(file_path: Path) -> str:
+def load_categories(config_path: Optional[Path] = None) -> dict[str, list[str]]:
+    categories = FILE_CATEGORIES.copy()
+
+    if config_path is None:
+        return categories
+
+    if not config_path.exists():
+        print(f"Warning: Config file not found: {config_path}")
+        return categories
+
+    with config_path.open("r", encoding="utf-8") as config_file:
+        custom_categories = json.load(config_file)
+
+    for category, extensions in custom_categories.items():
+        categories[category] = [extension.lower() for extension in extensions]
+
+    return categories    
+    
+def get_category(file_path: Path, categories: dict[str, list[str]]) -> str:
     file_extension = file_path.suffix.lower()
 
-    for category, extensions in FILE_CATEGORIES.items():
+    for category, extensions in categories.items():
         if file_extension in extensions:
             return category
 
     return "Others"
 
 
-def scan_folder(folder_path: Path):
+def scan_folder(folder_path: Path, categories: dict[str, list[str]]) -> None:
     print(f"Scanning folder: {folder_path}")
     print("-" * 40)
 
     for item in folder_path.iterdir():
         if item.is_file():
-            category = get_category(item)
+            category = get_category(item, categories)
             print(f"File: {item.name} -> Category: {category}")
 
 def create_unique_path(destination: Path) -> Path:
@@ -59,7 +79,7 @@ def create_unique_path(destination: Path) -> Path:
 
         counter += 1
                    
-def organize_folder(folder_path: Path, dry_run: bool = False) -> list[tuple[str, str]]:
+def organize_folder(folder_path: Path, categories: dict[str ,list[str]], dry_run: bool = False) -> list[tuple[str, str]]:
     moved_files=[]
     
     print(f"Organizing folder: {folder_path}")
@@ -67,7 +87,7 @@ def organize_folder(folder_path: Path, dry_run: bool = False) -> list[tuple[str,
 
     for item in folder_path.iterdir():
         if item.is_file():
-            category = get_category(item)
+            category = get_category(item, categories)
             category_folder = folder_path / category
             destination = category_folder / item.name
 
@@ -125,9 +145,11 @@ def main():
     "--report",
     action="store_true",
     help="Create a report with all processed files."
-
     )
-
+    parser.add_argument(
+    "--config",
+    help="Path to a JSON file with custom file categories."
+    ) 
     args = parser.parse_args()
 
     folder_path = Path(args.folder).expanduser()
@@ -143,8 +165,11 @@ def main():
     setup_logging()
     logging.info(f"Started organizer for folder: {folder_path}")
     
+    config_path = Path(args.config).expanduser() if args.config else None
+    categories = load_categories(config_path)
+    
     print("Smart File Organizer")
-    moved_files = organize_folder(folder_path, args.dry_run)
+    moved_files = organize_folder(folder_path, categories, args.dry_run)
     
     report_created = False
     if args.report:

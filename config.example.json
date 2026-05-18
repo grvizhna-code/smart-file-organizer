@@ -1,0 +1,6 @@
+{
+  "Design": [".psd", ".ai", ".fig"],
+  "Ebooks": [".epub", ".mobi"],
+  "Notebooks": [".ipynb"],
+  "Data": [".json", ".xml", ".yaml", ".yml"]
+}

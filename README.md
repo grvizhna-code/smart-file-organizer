@@ -18,6 +18,8 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - Uses only built-in Python libraries
 - Supports custom file categories using a JSON configuration file
 - Includes unit tests with `pytest`
+- Runs automated tests with GitHub Actions
+
 ## Technologies Used
 
 - Python 3
@@ -29,6 +31,8 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - logging 
 - JSON
 - pytest
+- YAML
+- GitHub Actions
 
 ## Project Structure
 
@@ -108,6 +112,22 @@ The tests check important parts of the project, such as:
 - File category detection
 - Duplicate filename handling
 - Custom JSON category loading
+
+This helps ensure that future changes do not break the existing functionality.
+
+## Continuous Integration
+
+This project uses GitHub Actions to run the test suite automatically.
+
+The workflow runs on:
+
+- Pull requests
+- Pushes to the `main` branch
+
+The workflow installs the project dependencies and runs:
+
+```bash
+python -m pytest
 
 ## Dry Run Mode
 

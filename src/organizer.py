@@ -3,6 +3,7 @@ import argparse
 import shutil 
 import logging 
 import json 
+import csv
 from datetime import datetime
 from typing import Optional
 
@@ -125,7 +126,27 @@ def create_report(moved_files: list[tuple[str, str]]) -> None:
 
     logging.info(f"\nReport created: {report_path}")
     print(f"\nReport created: {report_path}")
+    
+    
+def create_csv_report(moved_files: list[tuple[str, str]]) -> None:
+    reports_folder = Path("reports")
+    reports_folder.mkdir(exist_ok=True)
 
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    report_path = reports_folder / f"organizer_report_{timestamp}.csv"
+
+    with report_path.open("w", encoding="utf-8", newline="") as csv_file:
+        writer = csv.writer(csv_file)
+
+        writer.writerow(["old_path", "new_path"])
+
+        for old_path, new_path in moved_files:
+            writer.writerow([old_path, new_path])
+
+    logging.info(f"CSV report created: {report_path}")
+    print(f"CSV report created: {report_path}")
+    
+    
 def main():
     parser = argparse.ArgumentParser(
         description="A Python tool that organizes files by type."
@@ -141,11 +162,19 @@ def main():
     action="store_true",
     help="Preview the changes without moving any files."
     )
+    
     parser.add_argument(
     "--report",
     action="store_true",
     help="Create a report with all processed files."
     )
+    
+    parser.add_argument(
+    "--csv",
+    action="store_true",
+    help="Create a CSV report with all processed files."
+    )
+    
     parser.add_argument(
     "--config",
     help="Path to a JSON file with custom file categories."
@@ -172,15 +201,21 @@ def main():
     moved_files = organize_folder(folder_path, categories, args.dry_run)
     
     report_created = False
+    csv_report_created = False
+    
     if args.report:
         create_report(moved_files)
         report_created = True
-        
+    
+    if args.csv:
+        create_csv_report(moved_files)
+        csv_report_created = True    
         
     print("\nSummary")
     print("-" * 40)
     print(f"Mode: {'dry-run' if args.dry_run else 'organize'}")
-    print(f"Report: {'created' if report_created else 'not requested'}")
+    print(f"Text Report: {'created' if report_created else 'not requested'}")
+    print(f"CSV report: {'created' if report_created else 'not requested'}")
     print(f"Files processed: {len(moved_files)}")
     print("Done.")
 

@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 organizer.log
 reports/*.txt
+reports/*.csv
 test_folder/
 .env
 organizer.log 

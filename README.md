@@ -17,6 +17,7 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - Shows a final summary with processed files, mode, and report status
 - Uses only built-in Python libraries
 - Supports custom file categories using a JSON configuration file
+- Includes unit tests with `pytest`
 ## Technologies Used
 
 - Python 3
@@ -27,6 +28,7 @@ The goal of this project is to automate a common task: cleaning up messy folders
 - Git / GitHub
 - logging 
 - JSON
+- pytest
 
 ## Project Structure
 
@@ -79,6 +81,33 @@ Example:
 ```bash
 python src/organizer.py test_folder
 ```
+## Running Tests
+
+This project uses `pytest` for unit testing.
+
+Install the required dependencies:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+Run the tests:
+
+```bash
+python3 -m pytest
+```
+
+Example result:
+
+```text
+6 passed
+```
+
+The tests check important parts of the project, such as:
+
+- File category detection
+- Duplicate filename handling
+- Custom JSON category loading
 
 ## Dry Run Mode
 
@@ -230,7 +259,6 @@ While building this project, I practiced:
 
 ## Future Improvements
 
-- Add unit tests
 - Add an undo feature
 - Add a simple graphical interface
 - Export reports as CSV

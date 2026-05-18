@@ -1,6 +1,7 @@
 from pathlib import Path
 import argparse
 import shutil 
+import logging 
 from datetime import datetime
 
 FILE_CATEGORIES = {
@@ -14,7 +15,13 @@ FILE_CATEGORIES = {
     "Code": [".py", ".js", ".ts", ".html", ".css", ".java", ".cpp", ".c", ".sql"],
 }
 
-
+def setup_logging() -> None:
+    logging.basicConfig(
+        filename="organizer.log",
+        level=logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(message)s"
+    )
+    
 def get_category(file_path: Path) -> str:
     file_extension = file_path.suffix.lower()
 
@@ -72,9 +79,11 @@ def organize_folder(folder_path: Path, dry_run: bool = False) -> list[tuple[str,
             
             if dry_run:
                 print(f"[DRY RUN] {item.name} -> {category}/{final_destination.name}")
+                logging.info(f"Dry run: {item} -> {final_destination}")
                 continue
             
             shutil.move(str(item), str(final_destination))
+            logging.info(f"Dry run: {item} -> {final_destination}")
             
             print(f"Moved: {item.name} -> {category}/{final_destination.name}")
     return moved_files         
@@ -94,6 +103,7 @@ def create_report(moved_files: list[tuple[str, str]]) -> None:
         for old_path, new_path in moved_files:
             report.write(f"{old_path} -> {new_path}\n")
 
+    logging.info(f"\nReport created: {report_path}")
     print(f"\nReport created: {report_path}")
 
 def main():
@@ -130,10 +140,24 @@ def main():
         print("Error: This path is not a folder.")
         return
 
+    setup_logging()
+    logging.info(f"Started organizer for folder: {folder_path}")
+    
     print("Smart File Organizer")
     moved_files = organize_folder(folder_path, args.dry_run)
+    
+    report_created = False
     if args.report:
         create_report(moved_files)
+        report_created = True
+        
+        
+    print("\nSummary")
+    print("-" * 40)
+    print(f"Mode: {'dry-run' if args.dry_run else 'organize'}")
+    print(f"Report: {'created' if report_created else 'not requested'}")
+    print(f"Files processed: {len(moved_files)}")
+    print("Done.")
 
 if __name__ == "__main__":
     main()
